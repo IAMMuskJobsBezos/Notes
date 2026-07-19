@@ -5,7 +5,7 @@ import org.fossify.notes.models.Note
 
 @Dao
 interface NotesDao {
-    @Query("SELECT * FROM notes ORDER BY title COLLATE UNICODE ASC ")
+    @Query("SELECT * FROM notes ORDER BY modified_at DESC")
     fun getNotes(): List<Note>
 
     @Query("SELECT * FROM notes WHERE id = :id")

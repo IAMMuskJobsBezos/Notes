@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/note_item_holder"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/note_row_min_height"
+        android:paddingHorizontal="@dimen/activity_margin"
+        android:paddingVertical="@dimen/normal_margin">
+
+        <ImageView
+            android:id="@+id/note_item_lock_icon"
+            android:layout_width="@dimen/list_icon_size_small"
+            android:layout_height="@dimen/list_icon_size_small"
+            android:layout_alignTop="@id/note_item_title"
+            android:layout_alignBottom="@id/note_item_title"
+            android:layout_alignParentEnd="true"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_lock_vector"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/note_item_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginEnd="@dimen/normal_margin"
+            android:layout_toStartOf="@id/note_item_lock_icon"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/note_list_title_text_size"
+            android:textStyle="bold"
+            tools:text="Shopping" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/note_item_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/note_item_title"
+            android:layout_alignParentStart="true"
+            android:layout_marginTop="@dimen/small_margin"
+            android:layout_marginEnd="@dimen/normal_margin"
+            android:layout_toStartOf="@id/note_item_timestamp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/note_list_preview_text_size"
+            tools:text="Milk, eggs, money, more…" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/note_item_timestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@id/note_item_preview"
+            android:layout_alignParentEnd="true"
+            android:textSize="@dimen/note_list_timestamp_text_size"
+            tools:text="10:11 AM" />
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_height"
+        android:background="@color/divider_grey" />
+
+</LinearLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/remove_done_items"
+        android:title="@string/delete_checked_items"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/uncheck_all_items"
+        android:title="@string/uncheck_all_items"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sort_checklist"
+        android:icon="@drawable/ic_sort_vector"
+        android:title="@string/sort_by"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/share"
+        android:icon="@drawable/ic_share_vector"
+        android:title="@string/share"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/delete_note"
+        android:icon="@drawable/ic_delete_vector"
+        android:title="@string/delete_note"
+        app:showAsAction="ifRoom" />
+</menu>

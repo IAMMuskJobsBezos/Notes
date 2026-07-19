@@ -25,7 +25,8 @@ data class Note(
     @ColumnInfo(name = "type") var type: NoteType,
     @ColumnInfo(name = "path") var path: String,
     @ColumnInfo(name = "protection_type") var protectionType: Int,
-    @ColumnInfo(name = "protection_hash") var protectionHash: String
+    @ColumnInfo(name = "protection_hash") var protectionHash: String,
+    @ColumnInfo(name = "modified_at") var modifiedAt: Long = 0
 ) {
 
     fun getNoteStoredValue(context: Context): String? {

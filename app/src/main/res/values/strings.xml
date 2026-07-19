@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">Notes</string>
+    <string name="notes_header_title" translatable="false">Notes</string>
     <string name="widget_config">Thank you for using Fossify Notes.\nFor more apps from Fossify, please visit fossify.org.</string>
     <string name="cannot_share_empty_text">Cannot share empty text</string>
     <string name="new_note">Add a new note</string>
@@ -84,6 +85,24 @@
     <string name="export_notes">Export notes</string>
     <string name="import_notes">Import notes</string>
     <string name="import_notes_pro">Import notes (Pro)</string>
+
+    <!-- Notes list -->
+    <string name="search_notes">Search notes</string>
+    <string name="new_note_button">New Note</string>
+    <string name="no_notes_found">No notes found</string>
+
+    <!-- Note editor -->
+    <string name="note_body_hint">Enter note here…</string>
+    <string name="delete_this_note_confirmation">Delete this note?</string>
+    <string name="cannot_save_empty_note">Write something before saving</string>
+
+    <!-- Voice/keyboard input chooser -->
+    <string name="voice_to_text_button" translatable="false">Voice to text</string>
+    <string name="keyboard_button">Keyboard</string>
+    <string name="voice_button">Voice</string>
+    <string name="listening_speak_clearly">Listening… Speak clearly</string>
+    <string name="stop_button">Stop</string>
+    <string name="voice_input_unavailable">Voice typing is not available on this device</string>
 
     <!-- FAQ -->
     <string name="faq_1_title">How can I change the widgets color?</string>
