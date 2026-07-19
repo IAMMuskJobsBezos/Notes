@@ -142,6 +142,15 @@ class NoteEditorActivity : SimpleActivity() {
         binding.editorSaveButton.setOnClickListener {
             saveNoteAndFinish()
         }
+
+        binding.editorTitle.onTextChangeListener { updateSaveButtonState() }
+        binding.editorBody.onTextChangeListener { updateSaveButtonState() }
+        updateSaveButtonState()
+    }
+
+    private fun updateSaveButtonState() {
+        val isEmpty = binding.editorTitle.value.isBlank() && binding.editorBody.value.isBlank()
+        binding.editorSaveButton.alpha = if (isEmpty) 0.4f else 1f
     }
 
     private fun tintOutlineButton(button: android.view.View, icon: ImageView, label: TextView, color: Int) {
