@@ -47,14 +47,28 @@ editor's own UI (existing checklists still open in it — decision #2).
 
 ## Status
 
-**Implemented and verified on-device as of 2026-07-18** — list screen,
+**v1 implemented and verified on-device 2026-07-18** — list screen,
 note editor (Cancel/Delete/Save row, Title, body, newest-first list,
-live search), and the ported Voice-to-text/Keyboard chooser all match this
-spec; verified in both light and dark theme on an emulator (build →
-install → screenshot → compare loop from
+live search), and the ported Voice-to-text/Keyboard chooser all matched
+the wireframes; verified in light theme, dark theme, and at 200% system
+font size on an emulator (build → install → screenshot → compare loop from
 [implementation-map.md](implementation-map.md)). Checklist notes still open
 in the untouched legacy `TasksFragment` UI via a new minimal
 `ChecklistActivity` host, per decision #2.
 
-Not yet checked: 200% system font size (dark theme and default-scale light
-theme are both verified; the largest accessibility font size is not).
+**v2 polish pass, 2026-07-19** (decisions #19–25), from a live review of the
+v1 build — all verified on-device: block saving a fully empty note; divider
+lines between list rows; search bar switched from outlined to filled with
+darker-contrast text; "+ New Note" inverted to filled (the one clearly
+primary action on the list screen); header bug fixed (was leaking the
+debug-build launcher label, "Notes_debug", into the in-app toolbar instead
+of reading "Notes"); Cancel/Save switched from pills to shorter rounded
+rectangles closer to the header, Save now uses a checkmark icon; and the
+Title field is now visually "sandwiched" between a divider below the
+button row and a divider above the body, setting it apart from the
+free-form note text.
+
+Both passes are committed (`6e769629`). Not yet checked: RTL layout, and
+real speech-to-text transcription quality (the input-mode chooser's UI
+flow is verified; actual on-device `SpeechRecognizer` output was not
+exercised with a live microphone).
