@@ -12,6 +12,7 @@
     <dimen name="note_list_preview_text_size">18sp</dimen>
     <dimen name="note_list_timestamp_text_size">16sp</dimen>
     <dimen name="note_row_min_height">72dp</dimen>
+    <dimen name="note_row_vertical_padding">18dp</dimen>
 
     <dimen name="editor_title_text_size">28sp</dimen>
     <dimen name="editor_button_height">48dp</dimen>

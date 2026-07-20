@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:minHeight="@dimen/note_row_min_height"
         android:paddingHorizontal="@dimen/activity_margin"
-        android:paddingVertical="@dimen/normal_margin">
+        android:paddingVertical="@dimen/note_row_vertical_padding">
 
         <ImageView
             android:id="@+id/note_item_lock_icon"

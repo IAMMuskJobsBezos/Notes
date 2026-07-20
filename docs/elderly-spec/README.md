@@ -72,3 +72,8 @@ Both passes are committed (`6e769629`). Not yet checked: RTL layout, and
 real speech-to-text transcription quality (the input-mode chooser's UI
 flow is verified; actual on-device `SpeechRecognizer` output was not
 exercised with a live microphone).
+
+**Small fix, 2026-07-19:** list row vertical padding increased from
+`normal_margin` (12dp) to a dedicated `note_row_vertical_padding` (18dp),
+giving more breathing room between note rows, closer to the sibling
+Messages app's list spacing.
