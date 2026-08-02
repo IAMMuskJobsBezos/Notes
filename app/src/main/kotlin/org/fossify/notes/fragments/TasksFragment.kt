@@ -4,8 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.fossify.commons.extensions.*
@@ -97,7 +95,6 @@ class TasksFragment : NoteFragment(), TasksActionListener {
         }
 
         setupFragmentColors()
-        checkLockState()
         setupAdapter()
     }
 
@@ -123,18 +120,6 @@ class TasksFragment : NoteFragment(), TasksActionListener {
             setOnClickListener {
                 showNewItemDialog()
             }
-        }
-    }
-
-    override fun checkLockState() {
-        if (note == null) {
-            return
-        }
-
-        binding.apply {
-            checklistContentHolder.beVisibleIf(!note!!.isLocked() || shouldShowLockedContent)
-            checklistFab.beVisibleIf(!note!!.isLocked() || shouldShowLockedContent)
-            setupLockedViews(this.toCommonBinding(), note!!)
         }
     }
 
@@ -352,13 +337,4 @@ class TasksFragment : NoteFragment(), TasksActionListener {
         }
     }
 
-    private fun FragmentChecklistBinding.toCommonBinding(): CommonNoteBinding = this.let {
-        object : CommonNoteBinding {
-            override val root: View = it.root
-            override val noteLockedLayout: View = it.noteLockedLayout
-            override val noteLockedImage: ImageView = it.noteLockedImage
-            override val noteLockedLabel: TextView = it.noteLockedLabel
-            override val noteLockedShow: TextView = it.noteLockedShow
-        }
-    }
 }

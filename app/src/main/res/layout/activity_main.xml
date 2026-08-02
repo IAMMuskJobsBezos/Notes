@@ -20,11 +20,15 @@
 
     </org.fossify.commons.views.MyAppBarLayout>
 
+    <!-- paddingBottom reserves space for ElderBerryLauncher's custom overlay nav bar (48dp,
+         see NavBarAccessibilityService.BAR_HEIGHT_DP), which the OS doesn't report as a window
+         inset since it's an accessibility overlay, not a real system bar. -->
     <LinearLayout
         android:id="@+id/main_linear_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:paddingBottom="48dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout

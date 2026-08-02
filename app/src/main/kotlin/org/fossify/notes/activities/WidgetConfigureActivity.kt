@@ -16,7 +16,6 @@ import org.fossify.commons.dialogs.ColorPickerDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.IS_CUSTOMIZING_COLORS
-import org.fossify.commons.helpers.PROTECTION_NONE
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.RadioItem
 import org.fossify.notes.R
@@ -116,23 +115,7 @@ class WidgetConfigureActivity : SimpleActivity() {
         NotesHelper(this).getNotes {
             mNotes = it
             binding.notesPickerHolder.beVisibleIf(mNotes.size > 1 && !mIsCustomizingColors)
-            var note = mNotes.firstOrNull { !it.isLocked() }
-
-            if (mNotes.size == 1 && note == null) {
-                note = mNotes.first()
-                if (note.shouldBeUnlocked(this)) {
-                    updateCurrentNote(note)
-                } else {
-                    performSecurityCheck(
-                        protectionType = note.protectionType,
-                        requiredHash = note.protectionHash,
-                        successCallback = { _, _ -> updateCurrentNote(note) },
-                        failureCallback = { finish() }
-                    )
-                }
-            } else if (note != null) {
-                updateCurrentNote(note)
-            }
+            mNotes.firstOrNull()?.let { note -> updateCurrentNote(note) }
         }
     }
 
@@ -145,15 +128,7 @@ class WidgetConfigureActivity : SimpleActivity() {
         RadioGroupDialog(this, items, mCurrentNoteId.toInt()) {
             val selectedId = it as Int
             val note = mNotes.firstOrNull { it.id!!.toInt() == selectedId } ?: return@RadioGroupDialog
-            if (note.protectionType == PROTECTION_NONE || note.shouldBeUnlocked(this)) {
-                updateCurrentNote(note)
-            } else {
-                performSecurityCheck(
-                    protectionType = note.protectionType,
-                    requiredHash = note.protectionHash,
-                    successCallback = { _, _ -> updateCurrentNote(note) }
-                )
-            }
+            updateCurrentNote(note)
         }
     }
 

@@ -36,4 +36,49 @@
             android:text="@string/delete_file_itself" />
 
     </RelativeLayout>
+
+    <!-- Cancel/Delete pill buttons, styled per showEmergencyCallDialog()'s "Call 911?" pattern
+         (press-inverted fill/outline) instead of the OS's stock AlertDialog buttons - built inline
+         here rather than reusing a generic yes/no-confirmation helper since this dialog also hosts
+         the "delete file itself" checkbox above. -->
+    <LinearLayout
+        android:id="@+id/delete_note_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/big_margin"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/delete_note_negative"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/button_rounded_rect_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingTop="@dimen/normal_margin"
+            android:paddingBottom="@dimen/normal_margin"
+            android:text="@string/cancel"
+            android:textSize="19sp" />
+
+        <Space
+            android:layout_width="@dimen/big_margin"
+            android:layout_height="1dp" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/delete_note_positive"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/button_rounded_rect_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingTop="@dimen/normal_margin"
+            android:paddingBottom="@dimen/normal_margin"
+            android:text="@string/delete"
+            android:textSize="19sp" />
+    </LinearLayout>
 </LinearLayout>

@@ -40,7 +40,6 @@ import org.fossify.notes.dialogs.ExportNotesDialog
 import org.fossify.notes.dialogs.ManageAutoBackupsDialog
 import org.fossify.notes.extensions.cancelScheduledAutomaticBackup
 import org.fossify.notes.extensions.config
-import org.fossify.notes.extensions.requestUnlockNotes
 import org.fossify.notes.extensions.scheduleNextAutomaticBackup
 import org.fossify.notes.extensions.updateWidgets
 import org.fossify.notes.extensions.widgetsDB
@@ -145,11 +144,7 @@ class SettingsActivity : SimpleActivity() {
             if (uri != null) {
                 toast(org.fossify.commons.R.string.exporting)
                 NotesHelper(this).getNotes { notes ->
-                    requestUnlockNotes(notes) { unlockedNotes ->
-                        val notLockedNotes = notes.filterNot { it.isLocked() }
-                        val notesToExport = unlockedNotes + notLockedNotes
-                        exportNotes(notesToExport, uri)
-                    }
+                    exportNotes(notes, uri)
                 }
             }
         }

@@ -13,7 +13,6 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getContrastColor
@@ -23,7 +22,6 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.insetsController
 import org.fossify.commons.extensions.onTextChangeListener
-import org.fossify.commons.extensions.performSecurityCheck
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
@@ -37,8 +35,10 @@ import org.fossify.notes.extensions.updateWidgets
 import org.fossify.notes.extensions.widgetsDB
 import org.fossify.notes.helpers.NOTE_ID
 import org.fossify.notes.helpers.NotesHelper
+import org.fossify.notes.dialogs.DeleteNoteDialog
 import org.fossify.notes.helpers.SHARED_TEXT
 import org.fossify.notes.models.Note
+import java.io.File
 import org.fossify.notes.models.NoteType
 
 class NoteEditorActivity : SimpleActivity() {
@@ -95,22 +95,7 @@ class NoteEditorActivity : SimpleActivity() {
                 return@getNoteWithId
             }
 
-            if (storedNote.shouldBeUnlocked(this)) {
-                storedNote.protectionHash = ""
-                storedNote.protectionType = PROTECTION_NONE
-                NotesHelper(this).insertOrUpdateNote(storedNote)
-            }
-
-            if (storedNote.isLocked()) {
-                performSecurityCheck(
-                    protectionType = storedNote.protectionType,
-                    requiredHash = storedNote.protectionHash,
-                    successCallback = { _, _ -> showNote(storedNote) },
-                    failureCallback = { finish() }
-                )
-            } else {
-                showNote(storedNote)
-            }
+            showNote(storedNote)
         }
     }
 
@@ -164,22 +149,20 @@ class NoteEditorActivity : SimpleActivity() {
     }
 
     private fun confirmDeleteNote() {
-        ConfirmationDialog(
-            activity = this,
-            message = "",
-            messageId = R.string.delete_this_note_confirmation,
-            positive = org.fossify.commons.R.string.yes,
-            negative = org.fossify.commons.R.string.no
-        ) {
-            deleteNoteAndFinish()
+        val currentNote = note ?: return
+        DeleteNoteDialog(this, currentNote) { deleteFile ->
+            deleteNoteAndFinish(deleteFile)
         }
     }
 
-    private fun deleteNoteAndFinish() {
+    private fun deleteNoteAndFinish(deleteFile: Boolean) {
         val currentNote = note ?: return
         ensureBackgroundThread {
             notesDB.deleteNote(currentNote)
             widgetsDB.deleteNoteWidgets(currentNote.id!!)
+            if (deleteFile && currentNote.path.isNotEmpty()) {
+                File(currentNote.path).delete()
+            }
             runOnUiThread { finish() }
         }
     }
@@ -233,7 +216,7 @@ class NoteEditorActivity : SimpleActivity() {
 
         inputModeListeningLabel.setTextColor(getProperTextColor())
 
-        inputModeVoiceButton.setOnClickListener { startListening() }
+        inputModeVoiceButton.setOnClickListener { showElderVoiceListening() }
         inputModeKeyboardButton.setOnClickListener { showKeyboardMode() }
         inputModeVoicePill.setOnClickListener { startListening() }
         inputModeListeningKeyboardPill.setOnClickListener { stopListening() }
@@ -266,6 +249,9 @@ class NoteEditorActivity : SimpleActivity() {
             val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
             if (!imeVisible && inputMode == InputMode.KEYBOARD) {
                 setInputMode(InputMode.IDLE)
+            }
+            if (imeVisible) {
+                binding.editorBody.privateImeOptions = null
             }
             insets
         }
@@ -367,6 +353,19 @@ class NoteEditorActivity : SimpleActivity() {
         window.insetsController(binding.editorBody).show(WindowInsetsCompat.Type.ime())
     }
 
+    // A regular Activity can't force-switch the system IME directly - InputMethodManager.setInputMethod()
+    // is ignored unless called from within an already-bound IME's own privileged token (confirmed via
+    // logcat: "setInputMethod is ignored. Call it within attachToken()..."). So instead this sets a
+    // one-shot marker HeliBoard's LatinIME reads off EditorInfo.privateImeOptions
+    // (IME_OPTION_SWITCH_TO_VOICE_SHORTCUT in LatinIME.java) and acts on itself once bound, exactly
+    // mirroring what happens when the user taps HeliBoard's own mic key. Cleared once the IME becomes
+    // visible (see setupInputModeArea's insets listener) so returning here later via ElderVoice's
+    // "Keyboard" button doesn't immediately bounce back into voice mode.
+    private fun showElderVoiceListening() {
+        binding.editorBody.privateImeOptions = IME_OPTION_SWITCH_TO_VOICE_SHORTCUT
+        showKeyboardMode()
+    }
+
     private fun startListening() {
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {
             toast(R.string.voice_input_unavailable)
@@ -432,5 +431,10 @@ class NoteEditorActivity : SimpleActivity() {
         val combined = if (existing.isEmpty()) text else "$existing $text"
         field.setText(combined)
         field.setSelection(combined.length)
+    }
+
+    companion object {
+        // Must match LatinIME.IME_OPTION_SWITCH_TO_VOICE_SHORTCUT in the HeliBoard module.
+        private const val IME_OPTION_SWITCH_TO_VOICE_SHORTCUT = "switchToVoiceShortcut"
     }
 }

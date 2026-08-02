@@ -4,9 +4,6 @@ import android.content.Context
 import android.net.Uri
 import androidx.room.*
 import kotlinx.serialization.Serializable
-import org.fossify.commons.extensions.isBiometricIdAvailable
-import org.fossify.commons.helpers.PROTECTION_FINGERPRINT
-import org.fossify.commons.helpers.PROTECTION_NONE
 import java.io.File
 
 /**
@@ -44,11 +41,5 @@ data class Note(
         } else {
             value
         }
-    }
-
-    fun isLocked() = protectionType != PROTECTION_NONE
-
-    fun shouldBeUnlocked(context: Context): Boolean {
-        return protectionType == PROTECTION_FINGERPRINT && !context.isBiometricIdAvailable()
     }
 }

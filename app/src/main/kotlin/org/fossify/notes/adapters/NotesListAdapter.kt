@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.adjustAlpha
-import org.fossify.commons.extensions.applyColorFilter
+import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.notes.R
@@ -76,15 +76,9 @@ class NotesListAdapter(
     inner class ViewHolder(private val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(note: Note) {
             val textColor = activity.getProperTextColor()
-            val locked = note.isLocked()
 
             binding.apply {
                 when {
-                    locked -> {
-                        noteItemTitle.text = note.title.ifBlank { activity.getString(R.string.text_note) }
-                        noteItemPreview.text = ""
-                    }
-
                     note.title.isNotBlank() -> {
                         noteItemTitle.text = note.title
                         noteItemPreview.text = note.getPreviewText(activity)
@@ -105,10 +99,9 @@ class NotesListAdapter(
 
                 noteItemTitle.setTextColor(textColor)
 
-                noteItemLockIcon.beVisibleIf(locked)
-                noteItemLockIcon.applyColorFilter(textColor)
+                noteItemLockIcon.beGone()
 
-                noteItemPreview.beVisibleIf(!locked && noteItemPreview.text.isNotBlank())
+                noteItemPreview.beVisibleIf(noteItemPreview.text.isNotBlank())
                 noteItemPreview.setTextColor(textColor.adjustAlpha(0.7f))
 
                 noteItemTimestamp.text = note.modifiedAt.formatNoteTimestamp(activity)

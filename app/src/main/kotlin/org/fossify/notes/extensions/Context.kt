@@ -7,13 +7,11 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.AlarmManagerCompat
-import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.ExportResult
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isRPlus
 import org.fossify.notes.databases.NotesDatabase
-import org.fossify.notes.dialogs.UnlockNotesDialog
 import org.fossify.notes.helpers.*
 import org.fossify.notes.interfaces.NotesDao
 import org.fossify.notes.interfaces.WidgetsDao
@@ -41,17 +39,6 @@ fun Context.updateWidgets() {
 }
 
 fun Context.getPercentageFontSize() = resources.getDimension(org.fossify.commons.R.dimen.middle_text_size) * (config.fontSizePercentage / 100f)
-
-fun BaseSimpleActivity.requestUnlockNotes(notes: List<Note>, callback: (unlockedNotes: List<Note>) -> Unit) {
-    val lockedNotes = notes.filter { it.isLocked() }
-    if (lockedNotes.isNotEmpty()) {
-        runOnUiThread {
-            UnlockNotesDialog(this, lockedNotes, callback)
-        }
-    } else {
-        callback(emptyList())
-    }
-}
 
 fun Context.getAutomaticBackupIntent(): PendingIntent {
     val intent = Intent(this, AutomaticBackupReceiver::class.java)

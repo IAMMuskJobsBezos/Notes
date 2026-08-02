@@ -7,7 +7,7 @@
     android:layout_height="wrap_content"
     android:paddingHorizontal="@dimen/activity_margin"
     android:paddingTop="@dimen/medium_margin"
-    android:paddingBottom="@dimen/medium_margin">
+    android:paddingBottom="56dp">
 
     <!-- Idle state: two large side-by-side buttons -->
     <LinearLayout
