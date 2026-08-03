@@ -1,11 +1,7 @@
 package org.fossify.notes.activities
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.os.Bundle
-import android.speech.RecognitionListener
-import android.speech.RecognizerIntent
-import android.speech.SpeechRecognizer
 import android.view.MotionEvent
 import android.widget.ImageView
 import android.widget.TextView
@@ -18,14 +14,11 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.insetsController
 import org.fossify.commons.extensions.onTextChangeListener
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.helpers.PERMISSION_RECORD_AUDIO
 import org.fossify.commons.helpers.PROTECTION_NONE
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.notes.R
@@ -42,13 +35,11 @@ import java.io.File
 import org.fossify.notes.models.NoteType
 
 class NoteEditorActivity : SimpleActivity() {
-    private enum class InputMode { IDLE, KEYBOARD, LISTENING }
+    private enum class InputMode { IDLE, KEYBOARD }
 
     private var note: Note? = null
     private var isNewNote = true
     private var inputMode = InputMode.IDLE
-    private var isVoicePillCompact = false
-    private var speechRecognizer: SpeechRecognizer? = null
 
     private val binding by viewBinding(ActivityNoteEditorBinding::inflate)
 
@@ -75,12 +66,6 @@ class NoteEditorActivity : SimpleActivity() {
         setupTopAppBar(binding.editorAppbar)
         binding.editorToolbar.title = getString(R.string.notes_header_title)
         updateTopBarColors(binding.editorAppbar, getProperBackgroundColor())
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        speechRecognizer?.destroy()
-        speechRecognizer = null
     }
 
     override fun onBackPressedCompat(): Boolean {
@@ -200,49 +185,26 @@ class NoteEditorActivity : SimpleActivity() {
         val properPrimaryColor = getProperPrimaryColor()
         val contrastColor = properPrimaryColor.getContrastColor()
 
-        listOf(inputModeVoiceButton, inputModeKeyboardButton, inputModeVoicePill, inputModeListeningKeyboardPill).forEach {
+        listOf(inputModeVoiceButton, inputModeKeyboardButton).forEach {
             it.background.applyColorFilter(properPrimaryColor)
         }
-        listOf(inputModeVoiceIcon, inputModeKeyboardIcon, inputModeVoicePillIcon, inputModeListeningKeyboardIcon).forEach {
+        listOf(inputModeVoiceIcon, inputModeKeyboardIcon).forEach {
             it.applyColorFilter(properPrimaryColor)
         }
-        listOf(inputModeVoiceLabel, inputModeKeyboardLabel, inputModeVoicePillLabel, inputModeListeningKeyboardLabel).forEach {
+        listOf(inputModeVoiceLabel, inputModeKeyboardLabel).forEach {
             it.setTextColor(properPrimaryColor)
         }
 
-        inputModeStopButton.background.applyColorFilter(properPrimaryColor)
-        inputModeStopIcon.applyColorFilter(contrastColor)
-        inputModeStopLabel.setTextColor(contrastColor)
-
-        inputModeListeningLabel.setTextColor(getProperTextColor())
-
         inputModeVoiceButton.setOnClickListener { showElderVoiceListening() }
         inputModeKeyboardButton.setOnClickListener { showKeyboardMode() }
-        inputModeVoicePill.setOnClickListener { startListening() }
-        inputModeListeningKeyboardPill.setOnClickListener { stopListening() }
-        inputModeStopButton.setOnClickListener { stopListening() }
 
         setupOutlineToFillPress(inputModeVoiceButton, inputModeVoiceIcon, inputModeVoiceLabel, properPrimaryColor, contrastColor)
         setupOutlineToFillPress(inputModeKeyboardButton, inputModeKeyboardIcon, inputModeKeyboardLabel, properPrimaryColor, contrastColor)
-        setupOutlineToFillPress(
-            inputModeVoicePill, inputModeVoicePillIcon, inputModeVoicePillLabel, properPrimaryColor, contrastColor,
-            outlineRes = R.drawable.button_rounded_background_outline, filledRes = R.drawable.button_rounded_background
-        )
-        setupOutlineToFillPress(
-            inputModeListeningKeyboardPill, inputModeListeningKeyboardIcon, inputModeListeningKeyboardLabel, properPrimaryColor, contrastColor,
-            outlineRes = R.drawable.button_rounded_background_outline, filledRes = R.drawable.button_rounded_background
-        )
-
-        setupFillToOutlinePress(inputModeStopButton, inputModeStopIcon, inputModeStopLabel, properPrimaryColor, contrastColor)
 
         binding.editorBody.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus && inputMode != InputMode.LISTENING) {
+            if (hasFocus) {
                 setInputMode(InputMode.KEYBOARD)
             }
-        }
-
-        binding.editorBody.onTextChangeListener {
-            updateVoicePillLayout(hasText = it.isNotEmpty())
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
@@ -287,64 +249,11 @@ class NoteEditorActivity : SimpleActivity() {
         }
     }
 
-    @SuppressLint("ClickableViewAccessibility")
-    private fun setupFillToOutlinePress(button: android.view.View, icon: ImageView, label: TextView, primaryColor: Int, contrastColor: Int) {
-        button.setOnTouchListener { v, event ->
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    v.background = AppCompatResources.getDrawable(this, R.drawable.button_rounded_rect_background)
-                    v.background.applyColorFilter(primaryColor)
-                    icon.applyColorFilter(primaryColor)
-                    label.setTextColor(primaryColor)
-                }
-
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    v.background = AppCompatResources.getDrawable(this, R.drawable.button_rounded_rect_background_filled)
-                    v.background.applyColorFilter(primaryColor)
-                    icon.applyColorFilter(contrastColor)
-                    label.setTextColor(contrastColor)
-                }
-            }
-            false
-        }
-    }
-
     private fun setInputMode(mode: InputMode) {
         inputMode = mode
         binding.noteInputMode.apply {
             inputModeIdleHolder.beVisibleIf(mode == InputMode.IDLE)
-            inputModeVoicePill.beVisibleIf(mode == InputMode.KEYBOARD)
-            inputModeListeningHolder.beVisibleIf(mode == InputMode.LISTENING)
         }
-        if (mode == InputMode.KEYBOARD) {
-            updateVoicePillLayout(hasText = binding.editorBody.value.isNotEmpty())
-        }
-    }
-
-    private fun updateVoicePillLayout(hasText: Boolean) = binding.noteInputMode.apply {
-        if (isVoicePillCompact == hasText) {
-            return@apply
-        }
-        isVoicePillCompact = hasText
-
-        with(ConstraintSet()) {
-            clone(root)
-            if (hasText) {
-                clear(inputModeVoicePill.id, ConstraintSet.START)
-                connect(inputModeVoicePill.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
-            } else {
-                connect(inputModeVoicePill.id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
-                connect(inputModeVoicePill.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
-            }
-            applyTo(root)
-        }
-
-        val horizontalPaddingRes = if (hasText) org.fossify.commons.R.dimen.normal_margin else org.fossify.commons.R.dimen.activity_margin
-        val verticalPaddingRes = if (hasText) org.fossify.commons.R.dimen.tiny_margin else org.fossify.commons.R.dimen.normal_margin
-        val extraHorizontalPadding = (6 * resources.displayMetrics.density).toInt()
-        val horizontalPadding = resources.getDimensionPixelSize(horizontalPaddingRes) + extraHorizontalPadding
-        val verticalPadding = resources.getDimensionPixelSize(verticalPaddingRes)
-        inputModeVoicePill.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
     }
 
     private fun showKeyboardMode() {
@@ -364,73 +273,6 @@ class NoteEditorActivity : SimpleActivity() {
     private fun showElderVoiceListening() {
         binding.editorBody.privateImeOptions = IME_OPTION_SWITCH_TO_VOICE_SHORTCUT
         showKeyboardMode()
-    }
-
-    private fun startListening() {
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            toast(R.string.voice_input_unavailable)
-            return
-        }
-
-        handlePermission(PERMISSION_RECORD_AUDIO) { granted ->
-            if (granted) {
-                hideKeyboard()
-                setInputMode(InputMode.LISTENING)
-                createSpeechRecognizerIfNeeded().startListening(getSpeechRecognizerIntent())
-            }
-        }
-    }
-
-    private fun stopListening() {
-        speechRecognizer?.stopListening()
-        showKeyboardMode()
-    }
-
-    private fun getSpeechRecognizerIntent() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-        putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
-    }
-
-    private fun createSpeechRecognizerIfNeeded(): SpeechRecognizer {
-        speechRecognizer?.let { return it }
-        val recognizer = SpeechRecognizer.createSpeechRecognizer(this)
-        recognizer.setRecognitionListener(object : RecognitionListener {
-            override fun onResults(results: Bundle?) {
-                val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                appendRecognizedText(matches?.firstOrNull())
-                if (inputMode == InputMode.LISTENING) {
-                    showKeyboardMode()
-                }
-            }
-
-            override fun onError(error: Int) {
-                if (inputMode == InputMode.LISTENING) {
-                    showKeyboardMode()
-                }
-            }
-
-            override fun onReadyForSpeech(params: Bundle?) {}
-            override fun onBeginningOfSpeech() {}
-            override fun onRmsChanged(rmsdB: Float) {}
-            override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() {}
-            override fun onPartialResults(partialResults: Bundle?) {}
-            override fun onEvent(eventType: Int, params: Bundle?) {}
-        })
-        speechRecognizer = recognizer
-        return recognizer
-    }
-
-    private fun appendRecognizedText(text: String?) {
-        if (text.isNullOrEmpty()) {
-            return
-        }
-
-        val field = binding.editorBody
-        val existing = field.value
-        val combined = if (existing.isEmpty()) text else "$existing $text"
-        field.setText(combined)
-        field.setSelection(combined.length)
     }
 
     companion object {

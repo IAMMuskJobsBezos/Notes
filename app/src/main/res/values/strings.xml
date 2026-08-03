@@ -99,10 +99,6 @@
     <!-- Voice/keyboard input chooser -->
     <string name="voice_to_text_button" translatable="false">Voice to text</string>
     <string name="keyboard_button">Keyboard</string>
-    <string name="voice_button">Voice</string>
-    <string name="listening_speak_clearly">Listening… Speak clearly</string>
-    <string name="stop_button">Stop</string>
-    <string name="voice_input_unavailable">Voice typing is not available on this device</string>
 
     <!-- FAQ -->
     <string name="faq_1_title">How can I change the widgets color?</string>
