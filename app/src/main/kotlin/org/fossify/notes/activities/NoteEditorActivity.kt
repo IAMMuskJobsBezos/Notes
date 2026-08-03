@@ -270,9 +270,18 @@ class NoteEditorActivity : SimpleActivity() {
     // mirroring what happens when the user taps HeliBoard's own mic key. Cleared once the IME becomes
     // visible (see setupInputModeArea's insets listener) so returning here later via ElderVoice's
     // "Keyboard" button doesn't immediately bounce back into voice mode.
+    //
+    // setPrivateImeOptions() alone only updates the View; if editorBody already had focus (the
+    // common case here, since it's the note body) nothing re-triggers onCreateInputConnection, so
+    // HeliBoard's already-bound input session never sees the new value and onStartInputView never
+    // re-fires - this is why the button intermittently just raised the plain keyboard. Per
+    // View.setPrivateImeOptions's own docs, InputMethodManager.restartInput() must be called
+    // afterward to force the current IME to re-read it.
     private fun showElderVoiceListening() {
         binding.editorBody.privateImeOptions = IME_OPTION_SWITCH_TO_VOICE_SHORTCUT
         showKeyboardMode()
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+        imm.restartInput(binding.editorBody)
     }
 
     companion object {
