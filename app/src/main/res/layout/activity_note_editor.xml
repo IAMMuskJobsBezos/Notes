@@ -111,7 +111,7 @@
         android:inputType="textCapSentences"
         android:maxLines="1"
         android:textColor="@color/eb_ink"
-        android:textColorHint="@color/eb_search_text"
+        android:textColorHint="@color/eb_meta_muted"
         android:textSize="@dimen/eb_text_editor_title" />
 
     <View
@@ -119,22 +119,40 @@
         android:layout_height="@dimen/divider_height"
         android:background="@color/eb_divider" />
 
-    <org.fossify.commons.views.MyEditText
-        android:id="@+id/editor_body"
+    <!-- A bare EditText's own internal scroll isn't reliably reachable by touch once
+         adjustResize has shrunk it to a short strip above the keyboard (touch-drags on a
+         focused EditText are claimed for cursor placement/selection, not content scroll) -
+         wrapping it here guarantees overflow text is actually draggable into view, and
+         NoteBodyScrollView is what makes that wrapper actually win the touch gesture. The
+         child must stay wrap_content, not match_parent: a ScrollView measures its child with
+         UNSPECIFIED height first and only re-measures to EXACTLY the viewport when the
+         natural (wrap_content) height comes out smaller - match_parent short-circuits that
+         and permanently clamps the child to viewport height, silently zeroing the scroll
+         range even with pages of typed text. fillViewport still stretches a short/empty note
+         to fill the same space it did before (placeholder pinned across the whole area). -->
+    <org.fossify.notes.views.NoteBodyScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="@android:color/transparent"
-        android:fontFamily="@font/eb_poppins_semibold"
-        android:gravity="top|start"
-        android:hint="@string/note_body_hint"
-        android:inputType="textCapSentences|textMultiLine"
-        android:lineSpacingMultiplier="1.5"
-        android:overScrollMode="always"
-        android:padding="@dimen/eb_gutter"
-        android:textColor="@color/eb_ink"
-        android:textColorHint="@color/eb_body_placeholder"
-        android:textSize="@dimen/eb_text_body_lg" />
+        android:fillViewport="true"
+        android:overScrollMode="always">
+
+        <org.fossify.commons.views.MyEditText
+            android:id="@+id/editor_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/eb_poppins_semibold"
+            android:gravity="top|start"
+            android:hint="@string/note_body_hint"
+            android:inputType="textCapSentences|textMultiLine"
+            android:lineSpacingMultiplier="1.5"
+            android:padding="@dimen/eb_gutter"
+            android:textColor="@color/eb_ink"
+            android:textColorHint="@color/eb_body_placeholder"
+            android:textSize="@dimen/eb_text_body_lg" />
+
+    </org.fossify.notes.views.NoteBodyScrollView>
 
     <include
         android:id="@+id/note_input_mode"

@@ -12,9 +12,9 @@
     <color name="eb_meta_muted">#FF8A8A8A</color>
     <color name="eb_input_fill">#FFF4EEF7</color>
     <color name="eb_pill_disabled_bg">#FFD9C7E0</color>
-    <color name="eb_search_fill">#FFE6DCED</color>
+    <color name="eb_search_fill">#FFE4E4E9</color>
     <color name="eb_search_text">#FF636363</color>
-    <color name="eb_body_placeholder">#FF4D4D4D</color>
+    <color name="eb_body_placeholder">#FF707070</color>
     <color name="eb_heading">#FF000000</color>
     <color name="eb_white">#FFFFFFFF</color>
 

@@ -42,7 +42,15 @@ class NoteEditorActivity : SimpleActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        setupEdgeToEdge()
+        // Plain adjustResize (still set in the manifest) is a dead letter once edge-to-edge is
+        // enabled - the system stops resizing the window for the IME at all, so without this the
+        // keyboard just overlays the bottom of the screen and permanently hides whatever note
+        // text/cursor sits behind it. Padding the bottom-most row (the voice/keyboard chooser)
+        // by the IME height is what actually reclaims that space: it pushes the chooser row up
+        // above the keyboard, and since editor_body's ScrollView sits above it with weight="1" in
+        // a fixed-height column, the ScrollView's viewport shrinks to match - the same pattern as
+        // Messages' ThreadActivity padding its own bottom input-mode row.
+        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.noteInputMode.root))
 
         setupInputModeArea()
 
@@ -193,8 +201,16 @@ class NoteEditorActivity : SimpleActivity() {
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            // The actual IME visibility is the only reliable source of truth for which state
+            // to show - relying solely on editorBody's own focus-change callback left the idle
+            // chooser on screen at the same time as the real keyboard whenever focus landed on
+            // it without a hasFocus transition firing (e.g. the title field taking focus first,
+            // or focus already being on the body from a prior state) - both toggles below just
+            // keep inputMode following what's actually visible, in either direction.
             val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
-            if (!imeVisible && inputMode == InputMode.KEYBOARD) {
+            if (imeVisible && inputMode != InputMode.KEYBOARD) {
+                setInputMode(InputMode.KEYBOARD)
+            } else if (!imeVisible && inputMode == InputMode.KEYBOARD) {
                 setInputMode(InputMode.IDLE)
             }
             if (imeVisible) {

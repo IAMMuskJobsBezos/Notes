@@ -8,7 +8,7 @@
     android:background="@color/eb_surface_page"
     android:paddingHorizontal="@dimen/eb_gutter"
     android:paddingTop="@dimen/medium_margin"
-    android:paddingBottom="56dp">
+    android:paddingBottom="@dimen/normal_margin">
 
     <!-- Idle state: two large side-by-side ChoiceCards -->
     <LinearLayout
