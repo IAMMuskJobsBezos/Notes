@@ -1,6 +1,0 @@
-<resources>
-    <color name="editor_cancel_delete_color">#F44336</color>
-    <color name="editor_save_color">#388E3C</color>
-    <color name="search_bar_fill">#E4E4E9</color>
-    <color name="search_bar_text">#33333B</color>
-</resources>

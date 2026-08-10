@@ -20,13 +20,8 @@
     <string name="show_note_title">Show note title</string>
     <string name="new_note_type">New note type:</string>
     <string name="text_note">Text note</string>
-    <string name="lock_note">Lock note</string>
-    <string name="unlock_note">Unlock note</string>
-    <string name="unlock_notes">Unlock notes</string>
-    <string name="found_locked_notes_info">The following notes are locked. You can either unlock them one by one or skip exporting them.</string>
     <string name="note_content_locked">The notes\' content is locked.</string>
     <string name="show_content">Show content</string>
-    <string name="locking_warning">WARNING: If you forget the notes\' password, you won\'t be able to recover it or access the notes\' content anymore.</string>
     <string name="new_text_note">New text note</string>
     <string name="new_checklist">New checklist</string>
     <string name="cannot_load_over_internet">The app cannot load files over the internet</string>
@@ -94,7 +89,6 @@
     <!-- Note editor -->
     <string name="note_body_hint">Enter note here…</string>
     <string name="delete_this_note_confirmation">Delete this note?</string>
-    <string name="cannot_save_empty_note">Write something before saving</string>
 
     <!-- Voice/keyboard input chooser -->
     <string name="voice_to_text_button" translatable="false">Voice to text</string>

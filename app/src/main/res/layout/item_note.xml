@@ -13,20 +13,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/note_row_min_height"
-        android:paddingHorizontal="@dimen/activity_margin"
+        android:paddingHorizontal="@dimen/eb_gutter"
         android:paddingVertical="@dimen/note_row_vertical_padding">
-
-        <ImageView
-            android:id="@+id/note_item_lock_icon"
-            android:layout_width="@dimen/list_icon_size_small"
-            android:layout_height="@dimen/list_icon_size_small"
-            android:layout_alignTop="@id/note_item_title"
-            android:layout_alignBottom="@id/note_item_title"
-            android:layout_alignParentEnd="true"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_lock_vector"
-            android:visibility="gone"
-            tools:visibility="visible" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/note_item_title"
@@ -35,11 +23,12 @@
             android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
             android:layout_marginEnd="@dimen/normal_margin"
-            android:layout_toStartOf="@id/note_item_lock_icon"
+            android:layout_toStartOf="@id/note_item_timestamp"
             android:ellipsize="end"
+            android:fontFamily="@font/eb_poppins_extrabold"
             android:maxLines="1"
-            android:textSize="@dimen/note_list_title_text_size"
-            android:textStyle="bold"
+            android:textColor="@color/eb_heading"
+            android:textSize="@dimen/eb_text_row_title"
             tools:text="Shopping" />
 
         <org.fossify.commons.views.MyTextView
@@ -48,21 +37,24 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/note_item_title"
             android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
             android:layout_marginTop="@dimen/small_margin"
-            android:layout_marginEnd="@dimen/normal_margin"
-            android:layout_toStartOf="@id/note_item_timestamp"
             android:ellipsize="end"
+            android:fontFamily="@font/eb_poppins_semibold"
             android:maxLines="1"
-            android:textSize="@dimen/note_list_preview_text_size"
+            android:textColor="@color/eb_meta_muted"
+            android:textSize="@dimen/eb_text_row_preview"
             tools:text="Milk, eggs, money, more…" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/note_item_timestamp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignBaseline="@id/note_item_preview"
+            android:layout_alignBaseline="@id/note_item_title"
             android:layout_alignParentEnd="true"
-            android:textSize="@dimen/note_list_timestamp_text_size"
+            android:fontFamily="@font/eb_poppins_bold"
+            android:textColor="@color/eb_meta_muted"
+            android:textSize="@dimen/eb_text_row_date"
             tools:text="10:11 AM" />
 
     </RelativeLayout>
@@ -70,6 +62,6 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/divider_height"
-        android:background="@color/divider_grey" />
+        android:background="@color/eb_divider" />
 
 </LinearLayout>
