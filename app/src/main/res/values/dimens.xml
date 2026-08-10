@@ -8,14 +8,6 @@
     <dimen name="open_note_popup_bottom_extra_padding">76dp</dimen>
     <dimen name="open_note_popup_lock_size">56dp</dimen>
 
-    <dimen name="note_list_title_text_size">30sp</dimen>
-    <dimen name="note_list_preview_text_size">18sp</dimen>
-    <dimen name="note_list_timestamp_text_size">16sp</dimen>
     <dimen name="note_row_min_height">72dp</dimen>
     <dimen name="note_row_vertical_padding">18dp</dimen>
-
-    <dimen name="editor_title_text_size">28sp</dimen>
-    <dimen name="editor_button_height">48dp</dimen>
-    <dimen name="editor_button_text_size">20sp</dimen>
-    <dimen name="new_note_button_height">64dp</dimen>
 </resources>

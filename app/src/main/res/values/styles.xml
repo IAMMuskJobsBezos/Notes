@@ -2,4 +2,10 @@
 
     <style name="AppTheme" parent="AppTheme.Base"/>
 
+    <style name="AppTheme.ActionBar.TitleTextStyle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textColor">@color/eb_heading</item>
+        <item name="android:textSize">@dimen/eb_text_list_title</item>
+        <item name="android:fontFamily">@font/eb_poppins_extrabold</item>
+    </style>
+
 </resources>

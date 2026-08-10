@@ -6,10 +6,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.extensions.adjustAlpha
-import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.notes.R
 import org.fossify.notes.databinding.ItemNoteBinding
 import org.fossify.notes.extensions.formatNoteTimestamp
@@ -26,16 +23,15 @@ class NotesListAdapter(
     // text size) so the rest can continue - not repeat - on the preview line below.
     private val titlePaint: Paint by lazy {
         Paint().apply {
-            textSize = activity.resources.getDimension(R.dimen.note_list_title_text_size)
+            textSize = activity.resources.getDimension(R.dimen.eb_text_row_title)
             typeface = Typeface.DEFAULT_BOLD
         }
     }
 
     private val availableTitleWidthPx: Float by lazy {
         val metrics = activity.resources.displayMetrics
-        val activityMargin = activity.resources.getDimension(org.fossify.commons.R.dimen.activity_margin)
-        val normalMargin = activity.resources.getDimension(org.fossify.commons.R.dimen.normal_margin)
-        metrics.widthPixels - (2 * activityMargin) - normalMargin
+        val gutter = activity.resources.getDimension(R.dimen.eb_gutter)
+        metrics.widthPixels - (2 * gutter)
     }
 
     fun updateNotes(newNotes: List<Note>) {
@@ -75,8 +71,6 @@ class NotesListAdapter(
 
     inner class ViewHolder(private val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(note: Note) {
-            val textColor = activity.getProperTextColor()
-
             binding.apply {
                 when {
                     note.title.isNotBlank() -> {
@@ -97,15 +91,9 @@ class NotesListAdapter(
                     }
                 }
 
-                noteItemTitle.setTextColor(textColor)
-
-                noteItemLockIcon.beGone()
-
                 noteItemPreview.beVisibleIf(noteItemPreview.text.isNotBlank())
-                noteItemPreview.setTextColor(textColor.adjustAlpha(0.7f))
 
                 noteItemTimestamp.text = note.modifiedAt.formatNoteTimestamp(activity)
-                noteItemTimestamp.setTextColor(textColor.adjustAlpha(0.7f))
 
                 root.setOnClickListener { itemClick(note) }
             }

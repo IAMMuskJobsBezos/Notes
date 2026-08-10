@@ -11,12 +11,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getContrastColor
-import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.insetsController
 import org.fossify.commons.extensions.onTextChangeListener
-import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.value
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.PROTECTION_NONE
@@ -65,7 +61,7 @@ class NoteEditorActivity : SimpleActivity() {
         super.onResume()
         setupTopAppBar(binding.editorAppbar)
         binding.editorToolbar.title = getString(R.string.notes_header_title)
-        updateTopBarColors(binding.editorAppbar, getProperBackgroundColor())
+        updateTopBarColors(binding.editorAppbar, getColor(R.color.eb_surface_page))
     }
 
     override fun onBackPressedCompat(): Boolean {
@@ -92,14 +88,9 @@ class NoteEditorActivity : SimpleActivity() {
     }
 
     private fun setupButtonRow() {
-        val cancelDeleteColor = getColor(R.color.editor_cancel_delete_color)
-        val saveColor = getColor(R.color.editor_save_color)
-
         binding.editorCancelDeleteIcon.setImageResource(if (isNewNote) org.fossify.commons.R.drawable.ic_cross_vector else org.fossify.commons.R.drawable.ic_delete_vector)
         binding.editorCancelDeleteLabel.text = getString(if (isNewNote) org.fossify.commons.R.string.cancel else org.fossify.commons.R.string.delete)
-
-        tintOutlineButton(binding.editorCancelDeleteButton, binding.editorCancelDeleteIcon, binding.editorCancelDeleteLabel, cancelDeleteColor)
-        tintOutlineButton(binding.editorSaveButton, binding.editorSaveIcon, binding.editorSaveLabel, saveColor)
+        binding.editorCancelDeleteIcon.applyColorFilter(getColor(R.color.eb_byzantium))
 
         binding.editorCancelDeleteButton.setOnClickListener {
             if (isNewNote) {
@@ -118,15 +109,16 @@ class NoteEditorActivity : SimpleActivity() {
         updateSaveButtonState()
     }
 
+    // Save is fully non-tappable (not just dimmed) while the note is empty - the handoff's
+    // disabled PillButton spec. Icon/label stay white per the "never gray" rule; only the fill
+    // swaps to the muted-lavender disabled background.
     private fun updateSaveButtonState() {
         val isEmpty = binding.editorTitle.value.isBlank() && binding.editorBody.value.isBlank()
-        binding.editorSaveButton.alpha = if (isEmpty) 0.4f else 1f
-    }
-
-    private fun tintOutlineButton(button: android.view.View, icon: ImageView, label: TextView, color: Int) {
-        button.background.applyColorFilter(color)
-        icon.applyColorFilter(color)
-        label.setTextColor(color)
+        binding.editorSaveButton.isEnabled = !isEmpty
+        binding.editorSaveButton.background = AppCompatResources.getDrawable(
+            this,
+            if (isEmpty) R.drawable.eb_bg_pill_disabled else R.drawable.eb_bg_pill_filled
+        )
     }
 
     private fun cancelAndFinish() {
@@ -156,8 +148,9 @@ class NoteEditorActivity : SimpleActivity() {
         val title = binding.editorTitle.value
         val body = binding.editorBody.value
 
+        // Save is unreachable while both fields are blank (see updateSaveButtonState) - this
+        // is just a defensive backstop, not a user-facing path.
         if (title.isBlank() && body.isBlank()) {
-            toast(R.string.cannot_save_empty_note)
             return
         }
 
@@ -182,24 +175,16 @@ class NoteEditorActivity : SimpleActivity() {
     }
 
     private fun setupInputModeArea() = binding.noteInputMode.apply {
-        val properPrimaryColor = getProperPrimaryColor()
-        val contrastColor = properPrimaryColor.getContrastColor()
-
-        listOf(inputModeVoiceButton, inputModeKeyboardButton).forEach {
-            it.background.applyColorFilter(properPrimaryColor)
-        }
-        listOf(inputModeVoiceIcon, inputModeKeyboardIcon).forEach {
-            it.applyColorFilter(properPrimaryColor)
-        }
-        listOf(inputModeVoiceLabel, inputModeKeyboardLabel).forEach {
-            it.setTextColor(properPrimaryColor)
-        }
+        // Idle-state colors (byzantium outline/text) are already baked into the ChoiceCard
+        // layout XML - fixed ElderBerry palette, not the dynamic Commons theme color.
+        val byzantium = getColor(R.color.eb_byzantium)
+        val white = getColor(R.color.eb_white)
 
         inputModeVoiceButton.setOnClickListener { showElderVoiceListening() }
         inputModeKeyboardButton.setOnClickListener { showKeyboardMode() }
 
-        setupOutlineToFillPress(inputModeVoiceButton, inputModeVoiceIcon, inputModeVoiceLabel, properPrimaryColor, contrastColor)
-        setupOutlineToFillPress(inputModeKeyboardButton, inputModeKeyboardIcon, inputModeKeyboardLabel, properPrimaryColor, contrastColor)
+        setupOutlineToFillPress(inputModeVoiceButton, inputModeVoiceIcon, inputModeVoiceLabel, byzantium, white)
+        setupOutlineToFillPress(inputModeKeyboardButton, inputModeKeyboardIcon, inputModeKeyboardLabel, byzantium, white)
 
         binding.editorBody.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
@@ -226,21 +211,19 @@ class NoteEditorActivity : SimpleActivity() {
         label: TextView,
         primaryColor: Int,
         contrastColor: Int,
-        outlineRes: Int = R.drawable.button_rounded_rect_background,
-        filledRes: Int = R.drawable.button_rounded_rect_background_filled,
+        outlineRes: Int = R.drawable.eb_bg_choice_card,
+        filledRes: Int = R.drawable.eb_bg_choice_card_filled,
     ) {
         button.setOnTouchListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     v.background = AppCompatResources.getDrawable(this, filledRes)
-                    v.background.applyColorFilter(primaryColor)
                     icon.applyColorFilter(contrastColor)
                     label.setTextColor(contrastColor)
                 }
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     v.background = AppCompatResources.getDrawable(this, outlineRes)
-                    v.background.applyColorFilter(primaryColor)
                     icon.applyColorFilter(primaryColor)
                     label.setTextColor(primaryColor)
                 }

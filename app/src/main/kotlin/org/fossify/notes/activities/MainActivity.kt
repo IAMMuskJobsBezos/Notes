@@ -14,12 +14,7 @@ import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.checkWhatsNew
 import org.fossify.commons.extensions.convertToBitmap
-import org.fossify.commons.extensions.getContrastColor
-import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperPrimaryColor
-import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.shortcutManager
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.models.Release
 import org.fossify.notes.BuildConfig
@@ -65,17 +60,10 @@ class MainActivity : SimpleActivity() {
         super.onResume()
         setupTopAppBar(binding.mainAppbar)
         binding.mainToolbar.title = getString(R.string.notes_header_title)
-        updateTextColors(binding.notesList)
-        val primaryColor = getProperPrimaryColor()
-        val onPrimaryColor = primaryColor.getContrastColor()
-        binding.newNoteButton.apply {
-            background.applyColorFilter(primaryColor)
-            binding.newNoteIcon.applyColorFilter(onPrimaryColor)
-            binding.newNoteLabel.setTextColor(onPrimaryColor)
-        }
-        binding.notesPlaceholder.setTextColor(getProperTextColor())
-        binding.searchIcon.applyColorFilter(getColor(R.color.search_bar_text))
-        updateTopBarColors(binding.mainAppbar, getProperBackgroundColor())
+        // Fixed ElderBerry palette, not the dynamic Commons theme color - new_note_icon/
+        // new_note_label are already white in the XML for the filled-byzantium pill background.
+        binding.searchIcon.applyColorFilter(getColor(R.color.eb_search_text))
+        updateTopBarColors(binding.mainAppbar, getColor(R.color.eb_surface_page))
         checkShortcuts()
         refreshNotes()
     }

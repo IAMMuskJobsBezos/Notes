@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Static text-size tokens, 1:1 from the design_handoff_notes_app spec (px treated as sp). -->
+    <dimen name="eb_text_list_title">26sp</dimen>
+    <dimen name="eb_text_row_title">25sp</dimen>
+    <dimen name="eb_text_row_preview">18sp</dimen>
+    <dimen name="eb_text_row_date">15sp</dimen>
+    <dimen name="eb_text_editor_title">24sp</dimen>
+    <dimen name="eb_text_body_lg">19sp</dimen>
+
+    <!-- Row / control geometry. -->
+    <dimen name="eb_pill_height">52dp</dimen>
+    <dimen name="eb_pill_radius">100dp</dimen>
+    <dimen name="eb_gutter">22dp</dimen>
+    <dimen name="eb_header_gap">16dp</dimen>
+
+    <!-- Choice-card (Voice To Text / Keyboard) geometry. -->
+    <dimen name="eb_choice_grid_gap">16dp</dimen>
+    <dimen name="eb_choice_card_radius">20dp</dimen>
+    <dimen name="eb_choice_card_border">2dp</dimen>
+    <dimen name="eb_choice_card_icon_size">42dp</dimen>
+
+</resources>

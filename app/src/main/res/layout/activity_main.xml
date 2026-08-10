@@ -8,13 +8,14 @@
     <org.fossify.commons.views.MyAppBarLayout
         android:id="@+id/main_appbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/main_toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/color_primary"
+            android:background="@color/eb_surface_page"
             android:title="@string/notes_header_title"
             app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
 
@@ -27,6 +28,7 @@
         android:id="@+id/main_linear_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/eb_surface_page"
         android:orientation="vertical"
         android:paddingBottom="48dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -34,13 +36,13 @@
         <LinearLayout
             android:id="@+id/search_holder"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/activity_margin"
-            android:background="@drawable/search_bar_background"
+            android:layout_height="@dimen/eb_pill_height"
+            android:layout_marginHorizontal="@dimen/eb_gutter"
+            android:layout_marginBottom="@dimen/eb_header_gap"
+            android:background="@drawable/eb_bg_search_pill"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/activity_margin"
-            android:paddingVertical="@dimen/normal_margin">
+            android:paddingHorizontal="@dimen/eb_gutter">
 
             <ImageView
                 android:id="@+id/search_icon"
@@ -56,13 +58,14 @@
                 android:layout_marginStart="@dimen/normal_margin"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
+                android:fontFamily="@font/eb_poppins_semibold"
                 android:hint="@string/search_notes"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"
-                android:textColor="@color/search_bar_text"
-                android:textColorHint="@color/search_bar_text"
-                android:textSize="@dimen/big_text_size" />
+                android:textColor="@color/eb_ink"
+                android:textColorHint="@color/eb_search_text"
+                android:textSize="@dimen/eb_text_body_lg" />
         </LinearLayout>
 
         <org.fossify.commons.views.MyRecyclerView
@@ -78,18 +81,22 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:fontFamily="@font/eb_poppins_semibold"
             android:gravity="center"
             android:padding="@dimen/activity_margin"
             android:text="@string/no_notes_found"
-            android:textSize="@dimen/big_text_size"
+            android:textColor="@color/eb_search_text"
+            android:textSize="@dimen/eb_text_body_lg"
             android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/new_note_button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/new_note_button_height"
-            android:layout_margin="@dimen/activity_margin"
-            android:background="@drawable/button_rounded_background"
+            android:layout_height="@dimen/eb_pill_height"
+            android:layout_marginHorizontal="@dimen/eb_gutter"
+            android:layout_marginTop="@dimen/normal_margin"
+            android:layout_marginBottom="@dimen/eb_gutter"
+            android:background="@drawable/eb_bg_pill_filled"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -100,15 +107,18 @@
                 android:layout_width="@dimen/list_icon_size_small"
                 android:layout_height="@dimen/list_icon_size_small"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_plus_vector" />
+                android:src="@drawable/ic_plus_vector"
+                app:tint="@color/eb_white" />
 
             <org.fossify.commons.views.MyTextView
                 android:id="@+id/new_note_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/normal_margin"
+                android:fontFamily="@font/eb_poppins_bold"
                 android:text="@string/new_note_button"
-                android:textSize="@dimen/editor_button_text_size" />
+                android:textColor="@color/eb_white"
+                android:textSize="@dimen/eb_text_body_lg" />
         </LinearLayout>
 
     </LinearLayout>
